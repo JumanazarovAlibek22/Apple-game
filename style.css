@@ -1,0 +1,159 @@
+* {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a6d2b 0%, #0e4a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* O'yin konteyneri */
+        .game-container {
+            position: relative;
+            background: #2b5e2b;
+            border-radius: 48px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+            padding: 16px;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 32px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            cursor: none;
+            background: #87CEEB;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,200,0.2) 2%, transparent 2.5%);
+            background-size: 32px 32px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* UI panel */
+        .ui-panel {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 32px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .score-box, .lives-box, .highscore-box {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #FFE484;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,215,0,0.4);
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .score-box span, .lives-box span, .highscore-box span {
+            color: white;
+            font-weight: 600;
+        }
+
+        .highscore-box {
+            background: rgba(0,0,0,0.75);
+            border-color: gold;
+        }
+
+        /* Ekranlar */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 32px;
+            z-index: 20;
+            transition: all 0.2s ease;
+        }
+
+        .screen-content {
+            text-align: center;
+            background: #f9e7b3;
+            padding: 30px 40px;
+            border-radius: 60px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+            border: 2px solid #ffb347;
+        }
+
+        .screen h1 {
+            font-size: 3rem;
+            margin: 0 0 0.5rem;
+            color: #b34e1a;
+        }
+
+        .screen p {
+            font-size: 1.2rem;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #ff914d;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            color: white;
+            box-shadow: 0 5px 0 #aa4d1c;
+            font-family: inherit;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #aa4d1c;
+        }
+
+        .controls-info {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.5);
+            color: #e9e9a5;
+            padding: 5px;
+            border-radius: 20px;
+            width: fit-content;
+            margin: 0 auto;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @media (max-width: 700px) {
+            .score-box, .lives-box, .highscore-box { font-size: 1rem; padding: 4px 12px; }
+            .ui-panel { padding: 0 12px; top: 12px; }
+            .screen-content { padding: 20px 24px; }
+            .screen h1 { font-size: 2rem; }
+        }
